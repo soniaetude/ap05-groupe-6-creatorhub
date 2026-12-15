@@ -1,0 +1,512 @@
+/* ==========================================================
+   CREATOR HUB — feuille de style unique du site
+   Sommaire :
+   1. Variables (couleurs, tailles)
+   2. Base (police, liens, images)
+   3. En-tête et menu
+   4. Bandeau d'accueil (hero)
+   5. Sections et grilles de cartes
+   6. Tableaux (annuaire, locaux)
+   7. Pied de page
+   8. Responsive (écrans étroits)
+   ========================================================== */
+
+/* ---------- 1. Variables ----------
+   On définit les couleurs une seule fois ici :
+   pour changer la charte, il suffit de modifier ces lignes. */
+:root {
+  --couleur-fond: #ffffff;
+  --couleur-fond-alt: #f4f4f8;
+  --couleur-sombre: #15172b;
+  --couleur-texte: #2a2c3d;
+  --couleur-texte-doux: #5d6075;
+  /* Couleurs reprises du logo CREATOR HUB (dégradé violet vers bleu) */
+  --couleur-accent: #7c4dff;        /* violet */
+  --couleur-accent-fonce: #5b2fd6;  /* violet foncé (liens, survol) */
+  --couleur-bleu: #2f9bff;          /* bleu */
+  --couleur-cyan: #22c7e8;          /* cyan (fin du dégradé) */
+  --largeur-max: 1100px;
+  --arrondi: 10px;
+}
+
+/* ---------- 2. Base ---------- */
+* {
+  box-sizing: border-box; /* la largeur inclut padding et bordure */
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--couleur-texte);
+  background: var(--couleur-fond);
+}
+
+h1, h2, h3 {
+  line-height: 1.25;
+  color: var(--couleur-sombre);
+}
+
+a {
+  color: var(--couleur-accent-fonce);
+}
+
+/* Conteneur centré, réutilisé dans toutes les sections */
+.conteneur {
+  max-width: var(--largeur-max);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Bloc gris qui remplace une image en attendant les photos du pack média */
+.image-attente {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 180px;
+  border-radius: var(--arrondi);
+  background: repeating-linear-gradient(45deg, #e6e6ee, #e6e6ee 12px, #ededf3 12px, #ededf3 24px);
+  color: var(--couleur-texte-doux);
+  font-size: 14px;
+}
+
+/* ---------- 3. En-tête et menu ---------- */
+.entete {
+  background: var(--couleur-sombre);
+  position: sticky; /* le menu reste visible quand on fait défiler */
+  top: 0;
+  z-index: 10;
+}
+
+.entete .conteneur {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 70px;
+}
+
+.logo {
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 22px;
+  letter-spacing: 1px;
+  text-decoration: none;
+}
+
+.logo span {
+  color: var(--couleur-cyan); /* "HUB" en cyan, lisible sur le fond sombre */
+}
+
+.menu ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu a {
+  display: block;
+  padding: 8px 12px;
+  border-radius: 6px;
+  color: #d8d9e6;
+  text-decoration: none;
+}
+
+.menu a:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+/* Page en cours : on la signale dans le menu (classe "actif") */
+.menu a.actif {
+  background: var(--couleur-accent);
+  color: #ffffff;
+}
+
+/* ---------- 4. Bandeau d'accueil ---------- */
+.hero {
+  /* couleurs écrites en clair : le validateur W3C refuse var() dans un dégradé */
+  background: linear-gradient(135deg, #15172b, #2c2f57);
+  color: #ffffff;
+  padding: 80px 0;
+}
+
+.hero h1 {
+  color: #ffffff;
+  font-size: 44px;
+  margin: 0 0 16px;
+}
+
+.hero p {
+  max-width: 640px;
+  font-size: 19px;
+  color: #d8d9e6;
+}
+
+/* Titre de page plus simple, pour les pages intérieures */
+.titre-page {
+  background: var(--couleur-fond-alt);
+  padding: 40px 0;
+}
+
+.titre-page h1 {
+  margin: 0;
+}
+
+/* ---------- Images de fond ----------
+   Pour mettre une photo en fond d'un bandeau :
+   1. déposer la photo dans images/fonds/ avec le nom indiqué ci-dessous ;
+   2. c'est tout : la classe est déjà sur la page.
+   Pour changer d'image, il suffit de remplacer le fichier (même nom)
+   ou de modifier le chemin url(...) ci-dessous.
+   Le dégradé sombre placé AU-DESSUS de la photo garde le texte lisible.
+   Si la photo est absente, la couleur de fond sombre s'affiche. */
+.fond-image {
+  background-color: #15172b;
+  background-size: cover;      /* la photo couvre tout le bandeau */
+  background-position: center; /* centrée */
+  color: #ffffff;
+}
+
+.fond-image h1,
+.fond-image p,
+.fond-image a {
+  color: #ffffff;
+}
+
+.fond-image .fil-ariane {
+  color: #d8d9e6;
+}
+
+/* Bandeaux intérieurs avec photo : un peu plus hauts */
+.titre-page.fond-image {
+  padding: 70px 0;
+}
+
+/* Une ligne par page : modifier le nom du fichier si besoin */
+.fond-accueil        { background-image: linear-gradient(rgba(21, 23, 43, 0.7), rgba(21, 23, 43, 0.7)), url("../images/fonds/accueil.jpg"); }
+.fond-centre         { background-image: linear-gradient(rgba(21, 23, 43, 0.7), rgba(21, 23, 43, 0.7)), url("../images/locaux/01_entree.jpg"); }
+.fond-espaces        { background-image: linear-gradient(rgba(21, 23, 43, 0.7), rgba(21, 23, 43, 0.7)), url("../images/locaux/05_formation_coworking.jpg"); }
+.fond-residents      { background-image: linear-gradient(rgba(21, 23, 43, 0.7), rgba(21, 23, 43, 0.7)), url("../images/locaux/06_espace_detente.jpg"); }
+.fond-pixel-studio   { background-image: linear-gradient(rgba(21, 23, 43, 0.7), rgba(21, 23, 43, 0.7)), url("../images/locaux/03_studio_photo.jpg"); }
+.fond-motion-factory { background-image: linear-gradient(rgba(21, 23, 43, 0.7), rgba(21, 23, 43, 0.7)), url("../images/locaux/02_montage_video.jpg"); }
+.fond-streamlab      { background-image: linear-gradient(rgba(21, 23, 43, 0.7), rgba(21, 23, 43, 0.7)), url("../images/locaux/04_studio_podcast.jpg"); }
+.fond-graphik-studio { background-image: linear-gradient(rgba(21, 23, 43, 0.7), rgba(21, 23, 43, 0.7)), url("../images/locaux/02_montage_video.jpg"); }
+.fond-horizon-films  { background-image: linear-gradient(rgba(21, 23, 43, 0.7), rgba(21, 23, 43, 0.7)), url("../images/locaux/02_montage_video.jpg"); }
+.fond-annuaire       { background-image: linear-gradient(rgba(21, 23, 43, 0.7), rgba(21, 23, 43, 0.7)), url("../images/locaux/01_entree.jpg"); }
+.fond-contact        { background-image: linear-gradient(rgba(21, 23, 43, 0.7), rgba(21, 23, 43, 0.7)), url("../images/locaux/06_espace_detente.jpg"); }
+
+.fil-ariane {
+  font-size: 14px;
+  color: var(--couleur-texte-doux);
+}
+
+.bouton {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 12px 24px;
+  border-radius: 6px;
+  background-color: var(--couleur-accent);
+  /* dégradé du logo (couleurs écrites en clair pour le validateur W3C) */
+  background-image: linear-gradient(90deg, #7c4dff, #2f9bff);
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.bouton:hover {
+  background-image: linear-gradient(90deg, #5b2fd6, #1f7fe0);
+}
+
+/* ---------- 5. Sections et grilles ---------- */
+.section {
+  padding: 56px 0;
+}
+
+.section-alt {
+  background: var(--couleur-fond-alt);
+}
+
+/* Grille qui s'adapte seule : autant de colonnes que la place le permet */
+.grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+}
+
+.carte {
+  background: var(--couleur-fond);
+  border: 1px solid #e2e2ea;
+  border-radius: var(--arrondi);
+  padding: 24px;
+}
+
+.carte h3 {
+  margin-top: 0;
+}
+
+.carte .image-attente {
+  margin-bottom: 16px;
+}
+
+/* Chiffres clés de l'accueil */
+.chiffres {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 20px;
+  text-align: center;
+}
+
+.chiffre strong {
+  display: block;
+  font-size: 40px;
+  color: var(--couleur-accent);
+}
+
+/* Deux colonnes : texte + image */
+.deux-colonnes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+/* Étiquette (ex. activité d'une entreprise) */
+.etiquette {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 20px;
+  background: #ece5ff;
+  color: var(--couleur-accent-fonce);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Navigation entre les pages entreprise */
+.navigation-pages {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 40px;
+}
+
+/* Logo image dans l'en-tête */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ---------- Fiches collaborateurs ----------
+   Grille de cartes : photo ronde, nom, fonction, rôle */
+.grille-fiches {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.fiche {
+  background: var(--couleur-fond);
+  border: 1px solid #e2e2ea;
+  border-radius: var(--arrondi);
+  padding: 20px;
+  text-align: center;
+}
+
+.fiche img {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;   /* recadre la photo sans la déformer */
+  border-radius: 50%;  /* photo ronde */
+  border: 3px solid var(--couleur-accent);
+}
+
+.fiche h3 {
+  margin: 12px 0 4px;
+  font-size: 18px;
+}
+
+.fiche p {
+  margin: 4px 0;
+  font-size: 15px;
+  color: var(--couleur-texte-doux);
+}
+
+.fiche .fonction {
+  color: var(--couleur-accent-fonce);
+  font-weight: 600;
+}
+
+/* ---------- Logos des entreprises ---------- */
+.logo-entreprise {
+  display: block;
+  max-width: 180px;
+  height: 90px;
+  object-fit: contain; /* le logo garde ses proportions */
+  margin-bottom: 12px;
+}
+
+.logo-grand {
+  display: block;
+  max-width: 100%;
+  width: 320px;
+  margin: 0 auto;
+}
+
+/* ---------- Annuaire ---------- */
+/* Liens vers chaque équipe en haut de page */
+.ancres {
+  background: var(--couleur-fond-alt);
+  padding: 16px 0;
+  border-bottom: 1px solid #e2e2ea;
+}
+
+.ancres ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ancres a {
+  display: block;
+  padding: 6px 14px;
+  border-radius: 20px;
+  background: #ece5ff;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+/* Un bloc par équipe, un fond sur deux en gris */
+.bloc-equipe:nth-of-type(even) {
+  background: var(--couleur-fond-alt);
+}
+
+.entete-bloc {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.entete-bloc h2 {
+  margin: 0;
+}
+
+.entete-bloc h2 a {
+  color: var(--couleur-sombre);
+  text-decoration: none;
+}
+
+.entete-bloc p {
+  margin: 4px 0 0;
+  color: var(--couleur-texte-doux);
+}
+
+.entete-bloc .logo-entreprise {
+  margin: 0;
+}
+
+/* ---------- 6. Tableaux ---------- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--couleur-fond);
+}
+
+th, td {
+  padding: 10px 14px;
+  text-align: left;
+  border-bottom: 1px solid #e2e2ea;
+}
+
+th {
+  background: var(--couleur-sombre);
+  color: #ffffff;
+}
+
+/* Le tableau défile horizontalement sur mobile au lieu de déborder */
+.tableau-defilant {
+  overflow-x: auto;
+}
+
+/* ---------- 7. Pied de page ---------- */
+.pied {
+  background: var(--couleur-sombre);
+  color: #b9bbcc;
+  padding: 40px 0 20px;
+  font-size: 15px;
+}
+
+.pied .grille {
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+.pied h2 {
+  color: #ffffff;
+  font-size: 17px;
+}
+
+.pied a {
+  color: #d8d9e6;
+}
+
+.pied ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mention-fictive {
+  margin-top: 30px;
+  padding-top: 16px;
+  border-top: 1px solid #33365a;
+  font-size: 13px;
+  text-align: center;
+}
+
+/* ---------- 8. Responsive ----------
+   En dessous de 800 px (tablette, téléphone) :
+   le menu passe sous le logo et les colonnes s'empilent. */
+@media (max-width: 800px) {
+  .entete {
+    position: static;
+  }
+
+  .entete .conteneur {
+    flex-direction: column;
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+
+  .menu ul {
+    justify-content: center;
+  }
+
+  .hero {
+    padding: 50px 0;
+  }
+
+  .hero h1 {
+    font-size: 32px;
+  }
+
+  .deux-colonnes {
+    grid-template-columns: 1fr;
+  }
+
+  .navigation-pages {
+    flex-direction: column;
+  }
+}
+
+/* Photo de l'entrée : on cadre un peu plus haut pour garder l'enseigne visible */
+.fond-accueil {
+  background-position: center 30%;
+}

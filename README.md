@@ -1,7 +1,7 @@
 # CREATOR HUB
 
 Projet AP05, BTS SIO 1ère année, 2026-2027.
-Élèves : Tom Gosteaux et Sonia Hassani (option SLAM).
+Élèves : Tom Gosteaux et Sonia Hassani (option SLAM)  Aravelo chenot et Théo foucher (option SISR).
 
 ## Présentation du projet
 
